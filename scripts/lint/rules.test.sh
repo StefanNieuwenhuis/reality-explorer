@@ -12,8 +12,10 @@ fail=0
 # make the whole test fail instead of reading as "no violations".
 lint() {
   local out rc
-  out=$(node_modules/.bin/eslint --stdin --stdin-filename "$1" --format json < "$2" 2>/dev/null); rc=$?
-  if [ "$rc" -gt 1 ]; then echo "eslint exited $rc for $1" >&2; return 2; fi
+  local err; err=$(mktemp)
+  out=$(node_modules/.bin/eslint --stdin --stdin-filename "$1" --format json < "$2" 2>"$err"); rc=$?
+  if [ "$rc" -gt 1 ]; then echo "eslint exited $rc for $1" >&2; head -n 8 "$err" | cut -c1-300 >&2; rm -f "$err"; return 2; fi
+  rm -f "$err"
   printf '%s' "$out" | node -e '
     let r; try { r = JSON.parse(require("fs").readFileSync(0, "utf8")); } catch { process.exit(2); }
     if (!Array.isArray(r) || r.length !== 1) process.exit(2);
