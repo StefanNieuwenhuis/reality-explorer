@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { sectionRoutes } from "./routes";
+
 const navigationItems = [
-  { label: "Home", href: "/", available: true },
-  { label: "Discover", href: "/discover", available: false },
-  { label: "Lab", href: "/lab", available: false },
-  { label: "Atlas", href: "/atlas", available: false },
-  { label: "About", href: "/about", available: false },
+  { label: "Home", href: "/" },
+  ...sectionRoutes,
 ];
 
 export default function Navigation() {
@@ -29,28 +28,17 @@ export default function Navigation() {
 
           return (
             <li key={item.href}>
-              {item.available ? (
-                <Link
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`${baseClass} ${
-                    isActive
-                      ? "border-accent text-accent"
-                      : "border-transparent text-muted hover:text-foreground"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <span
-                  aria-disabled="true"
-                  title="Coming soon"
-                  className={`${baseClass} cursor-not-allowed border-transparent text-muted opacity-60`}
-                >
-                  {item.label}
-                  <span className="sr-only"> — Coming soon</span>
-                </span>
-              )}
+              <Link
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`${baseClass} ${
+                  isActive
+                    ? "border-accent text-accent"
+                    : "border-transparent text-muted hover:text-foreground"
+                }`}
+              >
+                {item.label}
+              </Link>
             </li>
           );
         })}
