@@ -1,0 +1,69 @@
+name: Review gate
+
+# Publishes the `Review` check on a PR's head SHA from the owner-authored
+# `/review-task` verdict comment. Trusted by construction:
+#  - pull_request_target and issue_comment always run the workflow file and
+#    verdict.jq from the default branch, never from the PR;
+#  - no PR code is checked out or executed; PR and comment text is only data
+#    piped into jq, never interpolated into a shell command;
+#  - the check run is created with GITHUB_TOKEN (github-actions app), which
+#    ruleset `integration_id` can pin; a user token cannot create it.
+# No LLM runs here. It proves presence, freshness (exact head SHA), owner
+# authorship and absence of blocking finding rows, not reviewer independence.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  issue_comment:
+    types: [created, edited, deleted]
+
+permissions:
+  contents: read
+  pull-requests: read
+  checks: write
+
+jobs:
+  verdict:
+    name: Review verdict
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request &&
+       github.event.comment.user.login == github.repository_owner)
+    # Job-level: a skipped job (non-owner comment) must not cancel a running one.
+    concurrency:
+      group: review-gate-${{ github.event.pull_request.number || github.event.issue.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Default-branch checkout only (trusted verdict.jq).
+      - name: Checkout trusted default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: .claude/skills/review-task/verdict.jq
+
+      - name: Evaluate verdict and publish Review check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          gh pr view "$PR" --repo "$REPO" --json headRefOid,comments > pr.json
+          jq -f .claude/skills/review-task/verdict.jq --arg owner "$OWNER" pr.json > result.json
+          sha=$(jq -r .head result.json)
+          current=$(jq -r .current result.json)
+          if [ "$(jq -r .mergeable result.json)" = "true" ]; then
+            conclusion=success; title="Review PASS on exact HEAD"
+          elif [ "$(jq -r .escalate result.json)" = "true" ]; then
+            conclusion=failure; title="Review cycle limit reached: owner escalation"
+          else
+            conclusion=failure; title="No valid PASS verdict for this HEAD (current: $current)"
+          fi
+          summary=$(jq -r '"head \(.head)\ncurrent verdict: \(.current)\nblocking finding rows: \(.blockingRows)\nblocked reviews: \(.blockedReviews)"' result.json)
+          gh api "repos/$REPO/check-runs" \
+            -f name=Review -f head_sha="$sha" -f status=completed -f conclusion="$conclusion" \
+            -f "output[title]=$title" -f "output[summary]=$summary"
