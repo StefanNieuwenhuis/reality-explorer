@@ -1,2 +1,2 @@
-import Page from "@/components/../app/page";
-export const x = Page;
+import { x } from "@/lib/../app/page";
+export const y = x;

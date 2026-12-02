@@ -110,10 +110,7 @@ jobs:
             exit 0
           fi
           [ -f eslint-suppressions.json ] || { echo "::error::eslint-suppressions.json was deleted"; exit 1; }
-          grown=$(jq -n --slurpfile b "$RUNNER_TEMP/base.json" --slurpfile h eslint-suppressions.json '
-            [ $h[0] | to_entries[] | .key as $f | .value | to_entries[]
-              | select(.value.count > ($b[0][$f][.key].count // 0))
-              | "\($f) \(.key): \($b[0][$f][.key].count // 0) -> \(.value.count)" ] | .[]')
+          grown=$(bash scripts/lint/baseline-growth.sh "$RUNNER_TEMP/base.json" eslint-suppressions.json)
           if [ -n "$grown" ]; then
             echo "::error::Suppression baseline grew (needs baseline-approved label):"
             echo "$grown"
@@ -125,7 +122,11 @@ jobs:
       # the job still fails if either step fails.
       - name: Lint rule fixtures
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: bash scripts/lint/rules.test.sh
+        run: |
+          rc=0
+          bash scripts/lint/rules.test.sh || rc=1
+          bash scripts/lint/baseline.test.sh || rc=1
+          exit $rc
       - name: Task status unit tests
         run: node --test scripts/task/status.test.mjs
       # No GH_TOKEN is set, and the selftest never calls gh: write helpers
