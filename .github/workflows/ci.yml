@@ -139,7 +139,7 @@ jobs:
           bash scripts/lint/knip.test.sh || rc=1
           exit $rc
       - name: Task status unit tests
-        run: node --test scripts/task/status.test.mjs scripts/task/claim.test.mjs
+        run: node --test scripts/task/status.test.mjs scripts/task/claim.test.mjs scripts/task/agent.test.mjs
       # No GH_TOKEN is set, and the selftest never calls gh: write helpers
       # fail closed outside `apply`, and its apply() simulations use an
       # injected in-memory remote and executor.

@@ -12,11 +12,16 @@
 
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { claimBranch } from "./status.mjs";
 
 const git = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const remoteSha = (cwd, remote, branch) => git(cwd, "ls-remote", "--heads", remote, `refs/heads/${branch}`).split(/\s/)[0] || null;
+
+// Session binding: a local marker proves this checkout won the claim (agent.mjs checks it).
+export const markerPath = (cwd, id) => join(resolve(cwd, git(cwd, "rev-parse", "--git-dir")), `aut-claim-${id}`);
 
 export const claimMessage = (id, nonce) => `chore(claim): claim ${id.toLowerCase()} for autonomous execution\n\nRefs: ${id}\nClaim-Nonce: ${nonce}\n`;
 
@@ -36,6 +41,7 @@ export function claim({ id, remote = "origin", cwd = process.cwd(), nonce = rand
     }
     const now = remoteSha(cwd, remote, branch);
     if (now !== sha) return { ok: false, code: 3, reason: `ownership not verified: remote ${now} != ${sha}` };
+    writeFileSync(markerPath(cwd, id), `${sha}\n`);
     return { ok: true, code: 0, branch, sha };
   } catch (e) {
     return { ok: false, code: 3, reason: `git error: ${String(e.stderr || e.message).trim().split("\n")[0]}` };

@@ -18,7 +18,7 @@
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
-const OWNER = "StefanNieuwenhuis";
+export const OWNER = "StefanNieuwenhuis";
 const PROJECT = "6";
 const REPO_URL = "https://github.com/StefanNieuwenhuis/reality-explorer";
 const TRACKS = ["Product", "Automation"];
@@ -96,8 +96,8 @@ export function render(a, { nextOnly, track }) {
 // label not applied by the maintainer) excludes the task or all selection.
 export const MAX_PER_RUN = 2;
 export const MAX_OUTSTANDING = 5;
-const LABELS = { ready: "status:ready", blocked: "status:blocked", claimed: "agent:claimed" };
-const REPO = `repos/${OWNER}/reality-explorer`;
+export const LABELS = { ready: "status:ready", blocked: "status:blocked", claimed: "agent:claimed" };
+export const REPO = `repos/${OWNER}/reality-explorer`;
 
 export const taskIdOf = (title) => /^\[([A-Z0-9]+-[A-Za-z0-9]+)\]/.exec(title ?? "")?.[1] ?? null;
 export const claimBranch = (id) => `claude/${id.toLowerCase()}`;
@@ -205,8 +205,8 @@ function renderEligible(r) {
   return lines.join("\n");
 }
 
-const api = (path) => JSON.parse(execFileSync("gh", ["api", path], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
-function apiPages(path) {
+export const api = (path) => JSON.parse(execFileSync("gh", ["api", path], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
+export function apiPages(path) {
   const sep = path.includes("?") ? "&" : "?";
   const all = [];
   for (let p = 1; p <= 20; p++) {
