@@ -8,6 +8,8 @@ import { claim, claimMessage } from "./claim.mjs";
 import { claimBranch } from "./status.mjs";
 
 const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@example.invalid", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@example.invalid", GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null" };
+// The in-process claim() call reads process.env: give it a throwaway identity (CI runners have none).
+Object.assign(process.env, env);
 const git = (cwd, ...a) => execFileSync("git", a, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 
 function fixture() {
