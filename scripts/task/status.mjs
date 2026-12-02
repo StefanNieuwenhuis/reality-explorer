@@ -99,7 +99,12 @@ export const MAX_OUTSTANDING = 5;
 export const LABELS = { ready: "status:ready", blocked: "status:blocked", claimed: "agent:claimed" };
 export const REPO = `repos/${OWNER}/reality-explorer`;
 
-export const taskIdOf = (title) => /^\[([A-Z0-9]+-[A-Za-z0-9]+)\]/.exec(title ?? "")?.[1] ?? null;
+// Task ID from an issue title. Two formats exist: "[AUT-07a] Name" and "W03-T01 — Name"
+// (em dash, the format of nearly all issues). Anything else yields null (never guessed).
+export const taskIdOf = (title) => {
+  const t = String(title ?? "");
+  return /^\[([A-Z0-9]+-[A-Za-z0-9]+)\] \S/.exec(t)?.[1] ?? /^([A-Z0-9]+-[A-Za-z0-9]+) — \S/.exec(t)?.[1] ?? null;
+};
 export const claimBranch = (id) => `claude/${id.toLowerCase()}`;
 const branchHasId = (name, id) => new RegExp(`(^|[/-])${id.toLowerCase()}($|[/-])`).test(name);
 
@@ -188,6 +193,10 @@ export function selectEligible({ issues, branches, pulls, readyBy = {}, maintain
   const ctx = { names, readyBy, maintainer, withPr: cs.withPr, byId: idx.byId };
   const skipped = [];
   const cands = [];
+  // A ready issue whose title carries no recognisable task ID must be visible, never silently dropped.
+  for (const i of issues.filter((x) => !x.pull_request && x.state === "open" && !taskIdOf(x.title) && (x.labels ?? []).some((l) => (l.name ?? l) === LABELS.ready))) {
+    skipped.push(`#${i.number}: ${LABELS.ready} but no recognisable task ID in title`);
+  }
   for (const t of idx.open.filter((x) => x.labels.has(LABELS.ready)).sort((a, b) => a.number - b.number)) {
     const why = rejection(t, ctx);
     if (why) skipped.push(`${t.id} (#${t.number}): ${why}`);
