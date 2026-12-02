@@ -62,7 +62,6 @@
       "Bash(gh pr merge:*)",
       "Bash(gh pr comment:*)",
       "Bash(gh api:*)",
-      "Bash(gh api:*)",
       "Bash(gh workflow:*)",
       "Bash(gh repo:*)",
       "Bash(gh release:*)",
