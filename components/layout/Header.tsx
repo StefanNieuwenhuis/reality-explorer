@@ -7,7 +7,6 @@ export default function Header() {
         <Link
           href="/"
           className="inline-flex items-center gap-3 rounded-lg"
-          aria-label="Reality Explorer home"
         >
           <svg
             viewBox="0 0 48 48"
