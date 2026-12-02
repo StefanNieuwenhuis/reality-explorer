@@ -91,8 +91,9 @@ jobs:
         run: npm ci
       # The ESLint suppression baseline may only shrink: per file and rule, no
       # higher count than on the base branch. Creating it or growing it needs
-      # the owner-applied label `baseline-approved` (re-run the job after
-      # labelling). Untrusted values go through env.
+      # the owner-applied label `baseline-approved`. Re-runs reuse the old
+      # event payload: close and reopen the PR (or push) after labelling.
+      # Untrusted values go through env.
       - name: Suppression baseline must not grow
         if: github.event_name == 'pull_request'
         env:

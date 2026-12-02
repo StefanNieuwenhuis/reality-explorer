@@ -1,0 +1,2 @@
+import Page from "@/components/../app/page";
+export const x = Page;
