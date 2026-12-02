@@ -1,3 +1,5 @@
+import type { JourneyMetadata } from "./schema";
+
 export type Discipline =
   | "mathematics"
   | "physics"
@@ -115,3 +117,18 @@ export const journeys: JourneySummary[] = [
     status: "coming-soon",
   },
 ];
+
+export type {
+  Chapter,
+  Citation,
+  Equation,
+  EquationVariable,
+  Journey,
+  JourneyMetadata,
+  PublicationStatus,
+  ScientificStatus,
+} from "./schema";
+
+// Compile-time check: journey summaries conform to the schema metadata.
+const _journeyMetadata: JourneyMetadata[] = journeys;
+void _journeyMetadata;
