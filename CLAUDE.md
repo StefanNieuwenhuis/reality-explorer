@@ -163,6 +163,16 @@ code, disable tests, weaken checks or bypass failures. Details (math
 code, UI, network limits, exact-HEAD verification): `/implement-task`
 qa.md.
 
+**Merge policy.** Every applicable check on the PR's exact final HEAD
+must pass before merging, not only the ruleset-required ones. Failed,
+pending, cancelled, timed-out or missing checks block; superseded runs
+do not count; skipped is accepted only when demonstrably inapplicable
+and neutral only after explicit evaluation. No fixed check list: all
+checks reported by `gh pr checks` count, so future checks apply
+automatically. Native enforcement is preferred (ruleset required
+checks, `gh pr merge --match-head-commit`); `gh pr checks` is the
+fallback for checks the ruleset does not require.
+
 ## 9. Git conventions and security
 
 Follow Conventional Branch 1.1.0 and Conventional Commits 1.0.0.
