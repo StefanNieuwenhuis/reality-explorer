@@ -34,7 +34,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="mb-4 text-sm font-semibold text-foreground">
+            <h2 className="mb-4 text-sm! font-semibold text-foreground">
               Explore
             </h2>
 
@@ -53,7 +53,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="mb-4 text-sm font-semibold text-foreground">
+            <h2 className="mb-4 text-sm! font-semibold text-foreground">
               Our principles
             </h2>
 
