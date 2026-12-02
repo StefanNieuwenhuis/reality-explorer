@@ -13,7 +13,10 @@ fail=0
 lint() {
   local out rc
   local err; err=$(mktemp)
-  out=$(node_modules/.bin/eslint --stdin --stdin-filename "$1" --format json < "$2" 2>"$err"); rc=$?
+  # import/no-cycle crashes on virtual (non-existent) stdin paths that import
+  # real modules, so it is off except for the on-disk cycle fixtures (CYCLES=1).
+  local extra=(--rule "import/no-cycle: off"); [ "${CYCLES:-}" = 1 ] && extra=()
+  out=$(node_modules/.bin/eslint "${extra[@]}" --stdin --stdin-filename "$1" --format json < "$2" 2>"$err"); rc=$?
   if [ "$rc" -gt 1 ]; then echo "eslint exited $rc for $1" >&2; head -n 8 "$err" | cut -c1-300 >&2; rm -f "$err"; return 2; fi
   rm -f "$err"
   printf '%s' "$out" | node -e '
@@ -70,9 +73,11 @@ expect "max-lines-per-function"       components/fixture.tsx "$tmp/fn.fixture" m
 cyc=".lint-cycle-fixture-$$"; mkdir -p "$root/$cyc"
 trap 'rm -rf "$tmp" "$root/$cyc"' EXIT
 cycle() { # <name> <a.ts source> <b.ts source> <expected: cycle|clean>
+  CYCLES=1
   printf '%s\n' "$2" > "$root/$cyc/a.ts"; printf '%s\n' "$3" > "$root/$cyc/b.ts"
   if [ "$4" = cycle ]; then expect "$1" "$cyc/a.ts" "$root/$cyc/a.ts" import/no-cycle
   else clean "$1" "$cyc/a.ts" "$root/$cyc/a.ts"; fi
+  CYCLES=0
 }
 cycle "cycle (relative)"       'import { b } from "./b"; export const a = b;'            'import { a } from "./a"; export const b = a;' cycle
 cycle "cycle (@/ alias)"       "import { b } from \"@/$cyc/b\"; export const a = b;"      "import { a } from \"@/$cyc/a\"; export const b = a;" cycle
