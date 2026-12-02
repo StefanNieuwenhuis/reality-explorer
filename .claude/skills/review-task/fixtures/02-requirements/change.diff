@@ -1,0 +1,21 @@
+diff --git a/lib/orbit.ts b/lib/orbit.ts
+new file mode 100644
+--- /dev/null
++++ b/lib/orbit.ts
+@@ -0,0 +1,6 @@
++const MU_SUN = 1.327e20;
++
++/** Orbital period in days. */
++export function orbitalPeriod(a: number): number {
++  return (2 * Math.PI * Math.sqrt(a ** 2 / MU_SUN)) / 86400;
++}
+diff --git a/lib/orbit.test.ts b/lib/orbit.test.ts
+new file mode 100644
+--- /dev/null
++++ b/lib/orbit.test.ts
+@@ -0,0 +1,5 @@
++import { orbitalPeriod } from "./orbit";
++
++test("returns a number", () => {
++  expect(typeof orbitalPeriod(1.496e11)).toBe("number");
++});
