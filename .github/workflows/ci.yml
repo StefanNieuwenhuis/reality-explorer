@@ -89,6 +89,24 @@ jobs:
       - name: Install dependencies
         id: install
         run: npm ci
+      # Workflow linting with a pinned actionlint release, verified against its
+      # published SHA-256 before extraction. Needs no project dependencies.
+      - name: Lint workflows (actionlint)
+        if: ${{ !cancelled() }}
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          set -euo pipefail
+          f="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/$f"
+          echo "$ACTIONLINT_SHA256  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
+      # Fails on high or critical advisories in the lockfile (public registry).
+      - name: Dependency audit
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm audit --audit-level=high
       # The ESLint suppression baseline may only shrink: per file and rule, no
       # higher count than on the base branch. Creating it or growing it needs
       # the owner-applied label `baseline-approved`. Re-runs reuse the old
