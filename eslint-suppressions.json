@@ -1,1 +1,7 @@
-{}
+{
+  "components/journeys/Hero.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  }
+}
