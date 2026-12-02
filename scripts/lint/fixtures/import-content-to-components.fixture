@@ -1,0 +1,2 @@
+import Hero from "../../components/journeys/Hero";
+export const x = Hero;

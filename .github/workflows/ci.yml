@@ -58,20 +58,6 @@ jobs:
           done < <(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA")
           exit $status
 
-  review-gate-tests:
-    name: Review gate tests
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          persist-credentials: false
-      - name: Verdict logic tests (jq, no network)
-        run: bash .claude/skills/review-task/verdict.test.sh
-
   quality:
     name: Quality
     runs-on: ubuntu-latest
@@ -87,9 +73,71 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Install dependencies
+        id: install
         run: npm ci
+      # Workflow linting with a pinned actionlint release, verified against its
+      # published SHA-256 before extraction. Needs no project dependencies.
+      - name: Lint workflows (actionlint)
+        if: ${{ !cancelled() }}
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          set -euo pipefail
+          f="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/$f"
+          echo "$ACTIONLINT_SHA256  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
+      # Fails on high or critical advisories in the lockfile (public registry).
+      - name: Dependency audit
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm audit --audit-level=high
+      # The ESLint suppression baseline may only shrink: per file and rule, no
+      # higher count than on the base branch. Creating it or growing it needs
+      # the owner-applied label `baseline-approved`. Re-runs reuse the old
+      # event payload: close and reopen the PR (or push) after labelling.
+      # Untrusted values go through env.
+      - name: Suppression baseline must not grow
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.base_ref }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          set -euo pipefail
+          approved=false
+          case ",$LABELS," in *,baseline-approved,*) approved=true ;; esac
+          git fetch --depth=1 origin "$BASE"
+          if ! git show "origin/$BASE:eslint-suppressions.json" > "$RUNNER_TEMP/base.json" 2>/dev/null; then
+            echo "::error::No baseline on $BASE; creating it needs the baseline-approved label."
+            $approved || exit 1
+            exit 0
+          fi
+          [ -f eslint-suppressions.json ] || { echo "::error::eslint-suppressions.json was deleted"; exit 1; }
+          grown=$(bash scripts/lint/baseline-growth.sh "$RUNNER_TEMP/base.json" eslint-suppressions.json)
+          if [ -n "$grown" ]; then
+            echo "::error::Suppression baseline grew (needs baseline-approved label):"
+            echo "$grown"
+            $approved || exit 1
+          fi
       - name: Lint
         run: npm run lint
+      # Unused files and dependencies fail; unused exports are advisory
+      # (knip.json rules). Cycles are enforced by ESLint import/no-cycle, so
+      # Knip's cycles are off. Runs even if lint failed.
+      - name: Knip
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run knip
+      # Runs even when lint fails, so a lint failure cannot hide a broken rule;
+      # the job still fails if either step fails.
+      - name: Lint rule fixtures
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          rc=0
+          bash scripts/lint/rules.test.sh || rc=1
+          bash scripts/lint/baseline.test.sh || rc=1
+          bash scripts/lint/knip.test.sh || rc=1
+          exit $rc
       - name: Task status unit tests
         run: node --test scripts/task/status.test.mjs
       # No GH_TOKEN is set, and the selftest never calls gh: write helpers

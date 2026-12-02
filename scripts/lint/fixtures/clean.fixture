@@ -1,0 +1,10 @@
+import { journeys } from "../../content/journeys";
+import Card from "./Card";
+import Link from "next/link";
+
+export function ok(a: number, b: number): number {
+  if (a > b) {
+    return a;
+  }
+  return b + journeys.length + (Card ? 1 : 0) + (Link ? 1 : 0);
+}

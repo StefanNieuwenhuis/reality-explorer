@@ -1,0 +1,4 @@
+import a from "../appx/a";
+import b from "next/app";
+import c from "../components-extra/c";
+export const x = [a, b, c];

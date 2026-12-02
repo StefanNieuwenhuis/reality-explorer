@@ -1,0 +1,17 @@
+{
+  "components/journeys/Hero.tsx": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "scripts/github/migrate.mjs": {
+    "complexity": {
+      "count": 4
+    }
+  },
+  "scripts/task/status.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  }
+}
