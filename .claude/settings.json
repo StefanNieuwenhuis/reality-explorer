@@ -35,7 +35,12 @@
       "Bash(node scripts/task/status.mjs --next)",
       "Bash(node scripts/task/status.mjs --next product)",
       "Bash(node scripts/task/status.mjs --next automation)",
-      "Bash(node --test scripts/task/status.test.mjs)"
+      "Bash(node --test scripts/task/status.test.mjs)",
+      "Bash(node --test scripts/task/status.test.mjs scripts/task/claim.test.mjs scripts/task/agent.test.mjs)",
+      "Bash(node scripts/task/agent.mjs *)",
+      "Bash(node scripts/task/status.mjs --eligible)",
+      "Bash(node scripts/task/status.mjs --eligible --json)",
+      "Bash(node scripts/task/claim.mjs *)"
     ],
     "ask": [
       "Bash(npx:*)",
