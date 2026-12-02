@@ -1,10 +1,6 @@
 import Link from "next/link";
 
-const exploreItems = [
-  "Discover",
-  "Lab",
-  "Atlas",
-];
+import { sectionRoutes } from "./routes";
 
 const principles = [
   "Scientific accuracy",
@@ -43,15 +39,14 @@ export default function Footer() {
             </h2>
 
             <ul className="space-y-3">
-              {exploreItems.map((item) => (
-                <li
-                  key={item}
-                  className="text-sm text-muted"
-                >
-                  {item}
-                  <span className="ml-2 text-xs">
-                    (Coming soon)
-                  </span>
+              {sectionRoutes.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-muted hover:text-foreground"
+                  >
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
