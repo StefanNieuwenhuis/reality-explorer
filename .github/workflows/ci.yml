@@ -118,6 +118,12 @@ jobs:
           fi
       - name: Lint
         run: npm run lint
+      # Unused files and dependencies fail; unused exports are advisory
+      # (knip.json rules). Cycles are enforced by ESLint import/no-cycle, so
+      # Knip's cycles are off. Runs even if lint failed.
+      - name: Knip
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run knip
       # Runs even when lint fails, so a lint failure cannot hide a broken rule;
       # the job still fails if either step fails.
       - name: Lint rule fixtures
@@ -126,6 +132,7 @@ jobs:
           rc=0
           bash scripts/lint/rules.test.sh || rc=1
           bash scripts/lint/baseline.test.sh || rc=1
+          bash scripts/lint/knip.test.sh || rc=1
           exit $rc
       - name: Task status unit tests
         run: node --test scripts/task/status.test.mjs
