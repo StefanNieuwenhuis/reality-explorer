@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* ========================================
+   01 — Design tokens
+   ======================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Core colors */
+  --background: #0b1120;
+  --surface: #141e30;
+  --elevated: #1c2940;
+  --border: #263247;
+  --foreground: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+
+  /* Semantic colors */
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #f87171;
+  --info: #38bdf8;
+
+  /* Scientific subject colors */
+  --mathematics: #818cf8;
+  --physics: #38bdf8;
+  --cosmology: #c084fc;
+  --philosophy: #fbbf24;
+
+  /* Typography */
+  --line-height-body: 1.7;
+  --line-height-heading: 1.2;
+
+  /* Layout */
+  --content-width: 1280px;
+  --article-width: 760px;
+  --page-padding: 16px;
+  --section-spacing: 64px;
+  --card-padding: 24px;
+
+  /* Border radius */
+  --radius-small: 6px;
+  --radius-medium: 8px;
+  --radius-large: 12px;
+  --radius-extra-large: 16px;
+
+  /* Interaction */
+  --transition-duration: 200ms;
+}
+
+/* ========================================
+   02 — Tailwind theme integration
+   ======================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+
+  --color-mathematics: var(--mathematics);
+  --color-physics: var(--physics);
+  --color-cosmology: var(--cosmology);
+  --color-philosophy: var(--philosophy);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ========================================
+   03 — Global foundation
+   ======================================== */
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 16px;
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+/* ========================================
+   04 — Typography
+   ======================================== */
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--line-height-heading);
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+code,
+pre {
+  font-family: var(--font-geist-mono), monospace;
+}
+
+/* ========================================
+   05 — Reusable layout utilities
+   ======================================== */
+
+.page-container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+.article-container {
+  width: 100%;
+  max-width: var(--article-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+.section-spacing {
+  padding-block: var(--section-spacing);
+}
+
+.display-heading {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+/* ========================================
+   06 — Interaction and accessibility
+   ======================================== */
+
+a,
+button {
+  transition:
+    color var(--transition-duration) ease,
+    background-color var(--transition-duration) ease,
+    border-color var(--transition-duration) ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 4px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* ========================================
+   07 — Responsive layout
+   ======================================== */
+
+@media (min-width: 768px) {
+  :root {
+    --page-padding: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-padding: 32px;
+  }
+}
+
+/* ========================================
+   08 — Reduced motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

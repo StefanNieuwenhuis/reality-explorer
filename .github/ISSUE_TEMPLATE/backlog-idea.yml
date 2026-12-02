@@ -1,0 +1,38 @@
+name: Backlog idea
+description: Park an idea for after version 1.0 (BL-XXX). Never implemented during 1.0.
+title: "BL-XXX — "
+labels: ["track:backlog", "scope:post-v1"]
+body:
+  - type: markdown
+    attributes:
+      value: Backlog items are outside version 1.0 scope. Recording an idea does not approve it.
+  - type: input
+    id: id
+    attributes:
+      label: Backlog ID
+      description: "Next free BL number. Keep it as the title prefix; it is the issue identifier. No hidden marker is needed."
+      placeholder: BL-053
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Also add the matching `backlog:` label.
+      options:
+        - A — Scientific discovery
+        - B — Interactive simulations
+        - C — Knowledge graph
+        - D — Agentic AI
+        - E — User experience
+        - F — Business development
+        - G — Future discovery journeys
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What and why. Mark any unverified claims explicitly.
+    validations:
+      required: true

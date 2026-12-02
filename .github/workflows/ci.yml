@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: "24"
+
+jobs:
+  conventions:
+    name: Conventions
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      # Conventional Branch 1.1.0. Untrusted names go through env, never inline.
+      - name: Validate branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          re='^(feat|fix|chore|hotfix|release|claude)/[a-z0-9]+([-.][a-z0-9]+)*(/[a-z0-9]+([-.][a-z0-9]+)*)*$'
+          if [[ ! "$BRANCH" =~ $re ]]; then
+            echo "::error::Branch '$BRANCH' violates Conventional Branch: <feat|fix|chore|hotfix|release|claude>/<lowercase-hyphen-name>"
+            exit 1
+          fi
+
+      # Conventional Commits 1.0.0. Merge commits (e.g. main merged into the
+      # branch) are exempt; the PR merge commit on main is not validated.
+      - name: Validate commit messages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          re='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: [^ ].*$'
+          status=0
+          while read -r sha; do
+            subject=$(git log -1 --format=%s "$sha")
+            if [[ ! "$subject" =~ $re ]]; then
+              echo "::error::Commit ${sha:0:7} violates Conventional Commits: $subject"
+              status=1
+            fi
+          done < <(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA")
+          exit $status
+
+  quality:
+    name: Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Task status unit tests
+        run: node --test scripts/task/status.test.mjs
+      # No GH_TOKEN is set, and the selftest never calls gh: write helpers
+      # fail closed outside `apply`, and its apply() simulations use an
+      # injected in-memory remote and executor.
+      - name: Migration offline self-tests
+        run: node scripts/github/migrate.mjs selftest
+      # `next build` runs the TypeScript check; no separate tsc step.
+      - name: Build
+        run: npm run build

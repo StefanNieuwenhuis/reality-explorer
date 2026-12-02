@@ -1,0 +1,50 @@
+name: Product task
+description: A version 1.0 roadmap task (W01-T01 to W12-T05). Counts toward product progress.
+title: "WXX-TXX — "
+labels: ["track:product"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The 60 product tasks already exist as issues. Use this form only for a
+        task the owner has approved adding to the roadmap. Do not expand v1.0
+        scope (docs/PROJECT.md); park new ideas with the Backlog idea form.
+  - type: input
+    id: task-id
+    attributes:
+      label: Task ID
+      description: "Stable identifier. Keep it as the title prefix; it is the issue identifier. No hidden marker is needed."
+      placeholder: W02-T04
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+      description: What the task must deliver. Do not invent requirements; leave unknowns explicit.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Task-specific, verifiable criteria as a checklist. Not yet verified.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification plan
+      description: Local checks, CI checks and manual checks (desktop, mobile, keyboard, focus, reduced motion where relevant).
+  - type: dropdown
+    id: scientific
+    attributes:
+      label: Scientific content
+      description: Scientific claims need sources, E1–E6 classes and owner editorial approval (docs/SCIENTIFIC_STANDARDS.md).
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true

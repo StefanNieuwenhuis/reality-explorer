@@ -1,0 +1,33 @@
+name: Automation task
+description: Development tooling, CI or agent workflow (AUT-XX). Excluded from product progress.
+title: "AUT-XX — "
+labels: ["track:automation"]
+body:
+  - type: input
+    id: task-id
+    attributes:
+      label: Task ID
+      description: "Next free AUT number. Keep it as the title prefix; it is the issue identifier. No hidden marker is needed."
+      placeholder: AUT-13
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: Permissions, dependencies and security impact
+      description: New dependencies, permission rules, tokens or workflows need explicit owner approval.
+      placeholder: None

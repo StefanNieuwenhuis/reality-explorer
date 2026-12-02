@@ -1,0 +1,1984 @@
+{
+  "source": "StefanNieuwenhuis/reality-explorer",
+  "labels": [
+    {
+      "name": "accessibility",
+      "color": "f143ab",
+      "description": "Barrier affecting people with disabilities"
+    },
+    {
+      "name": "backlog:agentic-ai",
+      "color": "c5def5",
+      "description": "Backlog category D — Agentic AI"
+    },
+    {
+      "name": "backlog:business-development",
+      "color": "c5def5",
+      "description": "Backlog category F — Business development"
+    },
+    {
+      "name": "backlog:future-discovery-journeys",
+      "color": "c5def5",
+      "description": "Backlog category G — Future discovery journeys"
+    },
+    {
+      "name": "backlog:interactive-simulations",
+      "color": "c5def5",
+      "description": "Backlog category B — Interactive simulations"
+    },
+    {
+      "name": "backlog:knowledge-graph",
+      "color": "c5def5",
+      "description": "Backlog category C — Knowledge graph"
+    },
+    {
+      "name": "backlog:scientific-discovery",
+      "color": "c5def5",
+      "description": "Backlog category A — Scientific discovery"
+    },
+    {
+      "name": "backlog:user-experience",
+      "color": "c5def5",
+      "description": "Backlog category E — User experience"
+    },
+    {
+      "name": "bug",
+      "color": "d73a4a",
+      "description": "Something isn't working"
+    },
+    {
+      "name": "documentation",
+      "color": "0075ca",
+      "description": "Improvements or additions to documentation"
+    },
+    {
+      "name": "duplicate",
+      "color": "cfd3d7",
+      "description": "This issue or pull request already exists"
+    },
+    {
+      "name": "enhancement",
+      "color": "a2eeef",
+      "description": "New feature or request"
+    },
+    {
+      "name": "good first issue",
+      "color": "7057ff",
+      "description": "Good for newcomers"
+    },
+    {
+      "name": "help wanted",
+      "color": "008672",
+      "description": "Extra attention is needed"
+    },
+    {
+      "name": "invalid",
+      "color": "e4e669",
+      "description": "This doesn't seem right"
+    },
+    {
+      "name": "question",
+      "color": "d876e3",
+      "description": "Further information is requested"
+    },
+    {
+      "name": "scope:post-v1",
+      "color": "d4a72c",
+      "description": "Outside version 1.0 scope"
+    },
+    {
+      "name": "track:automation",
+      "color": "8250df",
+      "description": "Automation setup task (excluded from product progress)"
+    },
+    {
+      "name": "track:backlog",
+      "color": "6e7781",
+      "description": "Backlog idea (excluded from product progress)"
+    },
+    {
+      "name": "track:product",
+      "color": "1f6feb",
+      "description": "Product roadmap task (counts toward the 60-task progress)"
+    },
+    {
+      "name": "wontfix",
+      "color": "ffffff",
+      "description": "This will not be worked on"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "W01",
+      "title": "Week 01 — Development environment",
+      "description": "Phase 1 — Foundation\n\nObjective: A functioning local website and Git repository.\n\nDefinition of done: The website runs locally, the repository is backed up, and project documentation is available.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W01 -->",
+      "state": "closed"
+    },
+    {
+      "id": "W02",
+      "title": "Week 02 — Website foundation",
+      "description": "Phase 1 — Foundation\n\nObjective: A reusable, responsive website layout.\n\nDefinition of done: All navigation links work and the website has a consistent visual identity.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W02 -->",
+      "state": "open"
+    },
+    {
+      "id": "W03",
+      "title": "Week 03 — Discovery journey framework",
+      "description": "Phase 1 — Foundation\n\nObjective: A reusable, content-driven article system.\n\nDefinition of done: A new journey can be added through a valid content file without changing the page template.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W03 -->",
+      "state": "open"
+    },
+    {
+      "id": "W04",
+      "title": "Week 04 — Mathematics and reality",
+      "description": "Phase 2 — Scientific discovery journeys\n\nObjective: Complete the first discovery journey.\n\nDefinition of done: Journey 01 is source-backed and includes a working interactive experiment.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W04 -->",
+      "state": "open"
+    },
+    {
+      "id": "W05",
+      "title": "Week 05 — The nature of time",
+      "description": "Phase 2 — Scientific discovery journeys\n\nObjective: Explore relativity and entropy.\n\nDefinition of done: The journey renders correctly and the simulator reproduces known relativistic results.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W05 -->",
+      "state": "open"
+    },
+    {
+      "id": "W06",
+      "title": "Week 06 — Black holes",
+      "description": "Phase 2 — Scientific discovery journeys\n\nObjective: Explain black holes and the limits of physics.\n\nDefinition of done: The journey is complete and all modeled properties have explicit assumptions.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W06 -->",
+      "state": "open"
+    },
+    {
+      "id": "W07",
+      "title": "Week 07 — The mathematical universe",
+      "description": "Phase 2 — Scientific discovery journeys\n\nObjective: Explore emergence and mathematical reality.\n\nDefinition of done: Visitors can manipulate cellular automata and understand the limitations of the experiment.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W07 -->",
+      "state": "open"
+    },
+    {
+      "id": "W08",
+      "title": "Week 08 — The nature of existence",
+      "description": "Phase 2 — Scientific discovery journeys\n\nObjective: Explore cosmology and metaphysics.\n\nDefinition of done: All five journeys are available and the thought experiment is distinguished from physical simulation.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W08 -->",
+      "state": "open"
+    },
+    {
+      "id": "W09",
+      "title": "Week 09 — Knowledge graph",
+      "description": "Phase 3 — Knowledge and intelligence\n\nObjective: Connect the discovery journeys.\n\nDefinition of done: Visitors can explore concepts, inspect relationships and navigate to connected journeys.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W09 -->",
+      "state": "open"
+    },
+    {
+      "id": "W10",
+      "title": "Week 10 — Research agent",
+      "description": "Phase 3 — Knowledge and intelligence\n\nObjective: Automatically discover scientific research.\n\nDefinition of done: A research query returns structured results with real source identifiers and metadata.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W10 -->",
+      "state": "open"
+    },
+    {
+      "id": "W11",
+      "title": "Week 11 — Verification and orchestration",
+      "description": "Phase 3 — Knowledge and intelligence\n\nObjective: Create a controlled editorial workflow.\n\nDefinition of done: The workflow generates reviewable drafts with sources and uncertainty labels without publishing automatically.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W11 -->",
+      "state": "open"
+    },
+    {
+      "id": "W12",
+      "title": "Week 12 — Testing and launch",
+      "description": "Phase 4 — Release\n\nObjective: Release Reality Explorer version 1.0.\n\nDefinition of done: The website is publicly accessible, all release criteria are met, and known limitations are documented.\n\nSource: docs/ROADMAP.md\n\n<!-- re-id: W12 -->",
+      "state": "open"
+    }
+  ],
+  "issues": [
+    {
+      "id": "AUT-01",
+      "track": "Automation",
+      "order": 1,
+      "title": "AUT-01 — Complete homepage verification",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: AUT-01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-01 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\nVerified history (owner-confirmed): Homepage commit 594d662 pushed; clean synchronized working tree confirmed."
+    },
+    {
+      "id": "AUT-02",
+      "track": "Automation",
+      "order": 2,
+      "title": "AUT-02 — Verify Claude Code installation",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: AUT-02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-02 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\nVerified history (owner-confirmed): Claude Code installation verified."
+    },
+    {
+      "id": "AUT-03",
+      "track": "Automation",
+      "order": 3,
+      "title": "AUT-03 — Authenticate Claude Code",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: AUT-03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-03 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\nVerified history (owner-confirmed): Active Claude Pro session established in the correct repository."
+    },
+    {
+      "id": "AUT-04",
+      "track": "Automation",
+      "order": 4,
+      "title": "AUT-04 — Create permanent agent instructions",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: AUT-04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-04 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\nVerified history (owner-confirmed): CLAUDE.md created with seven amendments and reviewed."
+    },
+    {
+      "id": "AUT-05",
+      "track": "Automation",
+      "order": 5,
+      "title": "AUT-05 — Configure project-specific permissions",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: AUT-05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-05 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\nVerified history (owner-confirmed): acceptEdits and project permission configuration recognized. Computer Use deny rules visible. Enforcement not exhaustively tested; sandboxing deferred."
+    },
+    {
+      "id": "AUT-06",
+      "track": "Automation",
+      "order": 6,
+      "title": "AUT-06 — Migrate project management to GitHub Projects",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: AUT-06 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-06 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\nDetails: not yet recorded."
+    },
+    {
+      "id": "AUT-07",
+      "track": "Automation",
+      "order": 7,
+      "title": "AUT-07 — Reusable development skills and CLAUDE.md optimization",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: AUT-07 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-07 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\nDetails: not yet recorded."
+    },
+    {
+      "id": "AUT-07a",
+      "track": "Automation",
+      "order": 7.5,
+      "title": "AUT-07a — Model and effort optimization",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: AUT-07a -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-07a |\n| Track | Automation |\n| Order | 7.5 (after AUT-07, before AUT-08) |\n\nAutomation task, excluded from product progress. Follow-up to AUT-07: reduce model and usage cost without losing quality.\n\n## Acceptance criteria\n\n- Project `.claude/settings.json` sets `model: sonnet` and `effortLevel: medium`; installed-version support verified.\n- Redundant `model:` overrides removed from `implement-task` and `close-task`.\n- Haiku retained for `project-status` only if two comparable read-only runs (Haiku vs Sonnet, actual models confirmed via `modelUsage`) show a clear benefit; otherwise Sonnet default.\n- Manual Opus escalation (`/model`) documented concisely.\n- `scripts/task/status.mjs` label regex accepts IDs with a lowercase suffix (AUT-07a), with a regression test.\n- Task selector returns AUT-07a before AUT-08; no existing ID or Order changes.\n- Permission rules and hooks unchanged; no new dependencies; no global settings changes.\n- `npm run lint`, `npm run build` and tests pass.\n"
+    },
+    {
+      "id": "AUT-08",
+      "track": "Automation",
+      "order": 8,
+      "title": "AUT-08 — GitHub Actions quality pipeline",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: AUT-08 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-08 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\n## Scope\n\nOne workflow, `.github/workflows/ci.yml`, on `pull_request` and push to `main`. Node.js 24, `npm ci`, npm cache, superseded PR runs cancelled, `contents: read`, job timeouts, Actions pinned to full commit SHAs.\n\nJobs (stable check names for AUT-09): `Conventions` (PRs only: Conventional Branch, Conventional Commits excluding merge commits) and `Quality` (one `npm ci`, then ESLint, status.mjs unit tests, migration offline selftest, `next build` including TypeScript; no token, no GitHub access).\n\nOut of scope: deployment, secrets, new test frameworks, branch protection, Dependabot, vulnerability scanning.\n\n## Acceptance criteria\n\n- [ ] Workflow runs on PRs and pushes to `main`.\n- [ ] Branch name and PR commit messages are validated; merge commits exempt.\n- [ ] ESLint, 11 status tests, 11 migration selftests and production build run and pass.\n- [ ] Offline tests cannot mutate GitHub.\n- [ ] No new dependencies; no `package.json` change.\n- [ ] Check names `Conventions` and `Quality` are stable.\n"
+    },
+    {
+      "id": "AUT-08a",
+      "track": "Automation",
+      "order": 8.5,
+      "title": "[AUT-08a] Resolve agent workflow defects and streamline approvals",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: AUT-08a -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-08a |\n| Track | Automation |\n| Order | 8.5 (after AUT-08, before AUT-09) |\n\nAutomation task, excluded from product progress. Follow-up to the AUT-08 retrospective: resolve eight workflow findings and prepare the development skills for future autonomous, backlog-driven execution. AUT-09 stays focused on GitHub rulesets, required CI checks and merge protection.\n\n## Acceptance criteria\n\n- [ ] Mandatory SESSION_LOG.md updates removed from all active instructions, skills and templates; historical documentation preserved.\n- [ ] GitHub Issues, Projects, PRs and CI established as authoritative.\n- [ ] Outdated pre-CI instructions replaced with CI-first verification.\n- [ ] `Closes #N` included from PR creation; closing comments optional.\n- [ ] Explicit acceptance standardized as \"TASK-ID accepted\".\n- [ ] Bounded task-level authorization supported for related Git operations; combined final acceptance and merge authorization allowed.\n- [ ] CI verified against the exact PR HEAD; full commit hashes used for merge checks.\n- [ ] Post-merge CI, issue closure, project status and synchronized `main` verified.\n- [ ] Network restrictions respected; clean-installation verification delegated to CI.\n- [ ] Approved scope and acceptance criteria recorded in the issue.\n- [ ] Supervised mode defined as the current default; future autonomous mode defined as bounded execution of pre-authorized tasks.\n- [ ] Existing security, scientific, Git convention and permission requirements preserved.\n- [ ] No redundant instructions, tests or unnecessary token consumption.\n- [ ] Task selector returns AUT-08a before AUT-09; no existing ID or Order changes.\n"
+    },
+    {
+      "id": "AUT-09",
+      "track": "Automation",
+      "order": 9,
+      "title": "AUT-09 — Git quality gates",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: AUT-09 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-09 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\n## Objective\n\nEnforce GitHub-side quality gates as the foundation for autonomous backlog-driven development.\n\n## Acceptance criteria\n\n- Verify ruleset and branch protection availability for the current GitHub plan and private repository.\n- Require pull requests targeting `main`.\n- Require successful Conventions and Quality checks.\n- Prevent direct pushes, force pushes and deletion of `main`.\n- Prevent administrative bypass where supported.\n- Preserve merge-commit support.\n- Avoid mandatory additional human reviewers for this single-owner project.\n- Verify that failing or missing required checks prevent merging.\n- Verify that compliant pull requests remain mergeable.\n- Preserve compatibility with future autonomous integration and independent agent review.\n- Document any platform limitations and distinguish enforced controls from behavioural instructions.\n- Do not introduce paid subscriptions without approval.\n\n## Scope exclusions\n\n- AUT-08a workflow corrections are completed.\n- Independent code and security review belongs to AUT-09a.\n- Autonomous authorization and backlog orchestration are separate future capabilities.\n"
+    },
+    {
+      "id": "AUT-09a",
+      "track": "Automation",
+      "order": 9.5,
+      "title": "[AUT-09a] Implement independent code and security review skill",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: AUT-09a -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-09a |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\n## Objective\n\nEstablish independent, risk-based review as a quality gate for autonomous backlog-driven development.\n\n## Acceptance criteria\n\n- Evaluate native Claude Code review capabilities before introducing custom functionality.\n- Implement `/review-task` with an independent, read-only review context where practical.\n- Cover code quality, security, architecture, requirements, testing, sanity checks, performance, accessibility and scientific accuracy where applicable.\n- Review only relevant changes and context.\n- Reuse deterministic CI results instead of repeating successful checks.\n- Produce concise, structured, evidence-based findings with severity and recommended corrections.\n- Bind review results to the exact PR HEAD SHA.\n- Block integration on unresolved critical or high-severity findings.\n- Define bounded correction and re-review cycles.\n- Escalate uncertain, high-risk or out-of-scope decisions.\n- Integrate review results into `/implement-task` and `/close-task`.\n- Preserve existing permissions and human approval boundaries.\n- Minimize token consumption and additional dependencies.\n- Verify the workflow using controlled review fixtures containing known defects.\n\nOrdering: after AUT-09, before AUT-10.\n"
+    },
+    {
+      "id": "AUT-10",
+      "track": "Automation",
+      "order": 10,
+      "title": "AUT-10 — Delegate W02-T04",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: AUT-10 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-10 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\nDetails: not yet recorded."
+    },
+    {
+      "id": "AUT-11",
+      "track": "Automation",
+      "order": 11,
+      "title": "AUT-11 — Review and accept implementation",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: AUT-11 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-11 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\nDetails: not yet recorded."
+    },
+    {
+      "id": "AUT-12",
+      "track": "Automation",
+      "order": 12,
+      "title": "AUT-12 — Command Center synchronization",
+      "labels": [
+        "track:automation"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: AUT-12 -->\n\n| Field | Value |\n|---|---|\n| Task ID | AUT-12 |\n| Track | Automation |\n\nAutomation tasks are separate from the 60 product tasks and excluded from product progress.\n\nDetails: not yet recorded."
+    },
+    {
+      "id": "BL-001",
+      "track": "Backlog",
+      "order": 1,
+      "title": "BL-001 — Personalized discovery journeys",
+      "labels": [
+        "backlog:scientific-discovery",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-001 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-001 |\n| Category | A — Scientific discovery |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-002",
+      "track": "Backlog",
+      "order": 2,
+      "title": "BL-002 — Daily scientific discovery feed",
+      "labels": [
+        "backlog:scientific-discovery",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-002 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-002 |\n| Category | A — Scientific discovery |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-003",
+      "track": "Backlog",
+      "order": 3,
+      "title": "BL-003 — Interactive scientific timelines",
+      "labels": [
+        "backlog:scientific-discovery",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-003 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-003 |\n| Category | A — Scientific discovery |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-004",
+      "track": "Backlog",
+      "order": 4,
+      "title": "BL-004 — Scientific research paper explorer",
+      "labels": [
+        "backlog:scientific-discovery",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-004 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-004 |\n| Category | A — Scientific discovery |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-005",
+      "track": "Backlog",
+      "order": 5,
+      "title": "BL-005 — Historical scientific discoveries atlas",
+      "labels": [
+        "backlog:scientific-discovery",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-005 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-005 |\n| Category | A — Scientific discovery |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-006",
+      "track": "Backlog",
+      "order": 6,
+      "title": "BL-006 — Multiple educational difficulty levels",
+      "labels": [
+        "backlog:scientific-discovery",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-006 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-006 |\n| Category | A — Scientific discovery |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-007",
+      "track": "Backlog",
+      "order": 7,
+      "title": "BL-007 — Three-dimensional universe explorer",
+      "labels": [
+        "backlog:interactive-simulations",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-007 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-007 |\n| Category | B — Interactive simulations |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-008",
+      "track": "Backlog",
+      "order": 8,
+      "title": "BL-008 — N-body gravitational simulation",
+      "labels": [
+        "backlog:interactive-simulations",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-008 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-008 |\n| Category | B — Interactive simulations |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-009",
+      "track": "Backlog",
+      "order": 9,
+      "title": "BL-009 — Double pendulum and chaos theory",
+      "labels": [
+        "backlog:interactive-simulations",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-009 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-009 |\n| Category | B — Interactive simulations |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-010",
+      "track": "Backlog",
+      "order": 10,
+      "title": "BL-010 — Quantum mechanics playground",
+      "labels": [
+        "backlog:interactive-simulations",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-010 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-010 |\n| Category | B — Interactive simulations |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-011",
+      "track": "Backlog",
+      "order": 11,
+      "title": "BL-011 — Interactive fractal explorer",
+      "labels": [
+        "backlog:interactive-simulations",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-011 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-011 |\n| Category | B — Interactive simulations |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-012",
+      "track": "Backlog",
+      "order": 12,
+      "title": "BL-012 — Higher-dimensional geometry",
+      "labels": [
+        "backlog:interactive-simulations",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-012 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-012 |\n| Category | B — Interactive simulations |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-013",
+      "track": "Backlog",
+      "order": 13,
+      "title": "BL-013 — Entropy and statistical mechanics",
+      "labels": [
+        "backlog:interactive-simulations",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-013 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-013 |\n| Category | B — Interactive simulations |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-014",
+      "track": "Backlog",
+      "order": 14,
+      "title": "BL-014 — Cosmological expansion simulator",
+      "labels": [
+        "backlog:interactive-simulations",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-014 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-014 |\n| Category | B — Interactive simulations |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-015",
+      "track": "Backlog",
+      "order": 15,
+      "title": "BL-015 — Interactive mathematical proofs",
+      "labels": [
+        "backlog:interactive-simulations",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-015 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-015 |\n| Category | B — Interactive simulations |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-016",
+      "track": "Backlog",
+      "order": 16,
+      "title": "BL-016 — Expanded scientific knowledge atlas",
+      "labels": [
+        "backlog:knowledge-graph",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-016 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-016 |\n| Category | C — Knowledge graph |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-017",
+      "track": "Backlog",
+      "order": 17,
+      "title": "BL-017 — Personalized concept recommendations",
+      "labels": [
+        "backlog:knowledge-graph",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-017 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-017 |\n| Category | C — Knowledge graph |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-018",
+      "track": "Backlog",
+      "order": 18,
+      "title": "BL-018 — Interactive learning paths",
+      "labels": [
+        "backlog:knowledge-graph",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-018 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-018 |\n| Category | C — Knowledge graph |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-019",
+      "track": "Backlog",
+      "order": 19,
+      "title": "BL-019 — Cross-disciplinary knowledge discovery",
+      "labels": [
+        "backlog:knowledge-graph",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-019 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-019 |\n| Category | C — Knowledge graph |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-020",
+      "track": "Backlog",
+      "order": 20,
+      "title": "BL-020 — Historical relationships between ideas",
+      "labels": [
+        "backlog:knowledge-graph",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-020 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-020 |\n| Category | C — Knowledge graph |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-021",
+      "track": "Backlog",
+      "order": 21,
+      "title": "BL-021 — Personal scientific research agent",
+      "labels": [
+        "backlog:agentic-ai",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-021 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-021 |\n| Category | D — Agentic AI |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-022",
+      "track": "Backlog",
+      "order": 22,
+      "title": "BL-022 — Continuous scientific literature monitoring",
+      "labels": [
+        "backlog:agentic-ai",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-022 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-022 |\n| Category | D — Agentic AI |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-023",
+      "track": "Backlog",
+      "order": 23,
+      "title": "BL-023 — Automated discovery recommendations",
+      "labels": [
+        "backlog:agentic-ai",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-023 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-023 |\n| Category | D — Agentic AI |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-024",
+      "track": "Backlog",
+      "order": 24,
+      "title": "BL-024 — Advanced multi-agent orchestration",
+      "labels": [
+        "backlog:agentic-ai",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-024 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-024 |\n| Category | D — Agentic AI |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-025",
+      "track": "Backlog",
+      "order": 25,
+      "title": "BL-025 — AI-assisted simulation design",
+      "labels": [
+        "backlog:agentic-ai",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-025 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-025 |\n| Category | D — Agentic AI |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-026",
+      "track": "Backlog",
+      "order": 26,
+      "title": "BL-026 — Personalized scientific explanations",
+      "labels": [
+        "backlog:agentic-ai",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-026 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-026 |\n| Category | D — Agentic AI |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-027",
+      "track": "Backlog",
+      "order": 27,
+      "title": "BL-027 — User accounts",
+      "labels": [
+        "backlog:user-experience",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-027 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-027 |\n| Category | E — User experience |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-028",
+      "track": "Backlog",
+      "order": 28,
+      "title": "BL-028 — Saved discovery journeys",
+      "labels": [
+        "backlog:user-experience",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-028 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-028 |\n| Category | E — User experience |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-029",
+      "track": "Backlog",
+      "order": 29,
+      "title": "BL-029 — Personal knowledge library",
+      "labels": [
+        "backlog:user-experience",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-029 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-029 |\n| Category | E — User experience |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-030",
+      "track": "Backlog",
+      "order": 30,
+      "title": "BL-030 — Learning progress tracking",
+      "labels": [
+        "backlog:user-experience",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-030 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-030 |\n| Category | E — User experience |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-031",
+      "track": "Backlog",
+      "order": 31,
+      "title": "BL-031 — Weekly discovery newsletter",
+      "labels": [
+        "backlog:user-experience",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-031 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-031 |\n| Category | E — User experience |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-032",
+      "track": "Backlog",
+      "order": 32,
+      "title": "BL-032 — Multilingual support",
+      "labels": [
+        "backlog:user-experience",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-032 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-032 |\n| Category | E — User experience |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-033",
+      "track": "Backlog",
+      "order": 33,
+      "title": "BL-033 — Mobile application",
+      "labels": [
+        "backlog:user-experience",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-033 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-033 |\n| Category | E — User experience |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-034",
+      "track": "Backlog",
+      "order": 34,
+      "title": "BL-034 — Community discussions",
+      "labels": [
+        "backlog:user-experience",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-034 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-034 |\n| Category | E — User experience |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-035",
+      "track": "Backlog",
+      "order": 35,
+      "title": "BL-035 — Premium research subscriptions",
+      "labels": [
+        "backlog:business-development",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-035 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-035 |\n| Category | F — Business development |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-036",
+      "track": "Backlog",
+      "order": 36,
+      "title": "BL-036 — Educational subscriptions",
+      "labels": [
+        "backlog:business-development",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-036 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-036 |\n| Category | F — Business development |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-037",
+      "track": "Backlog",
+      "order": 37,
+      "title": "BL-037 — School and university partnerships",
+      "labels": [
+        "backlog:business-development",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-037 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-037 |\n| Category | F — Business development |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-038",
+      "track": "Backlog",
+      "order": 38,
+      "title": "BL-038 — Scientific sponsorships",
+      "labels": [
+        "backlog:business-development",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-038 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-038 |\n| Category | F — Business development |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-039",
+      "track": "Backlog",
+      "order": 39,
+      "title": "BL-039 — Embeddable scientific simulations",
+      "labels": [
+        "backlog:business-development",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-039 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-039 |\n| Category | F — Business development |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-040",
+      "track": "Backlog",
+      "order": 40,
+      "title": "BL-040 — Commercial research API",
+      "labels": [
+        "backlog:business-development",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-040 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-040 |\n| Category | F — Business development |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-041",
+      "track": "Backlog",
+      "order": 41,
+      "title": "BL-041 — What is infinity?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-041 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-041 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-042",
+      "track": "Backlog",
+      "order": 42,
+      "title": "BL-042 — Why do prime numbers matter?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-042 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-042 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-043",
+      "track": "Backlog",
+      "order": 43,
+      "title": "BL-043 — Can randomness be truly random?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-043 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-043 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-044",
+      "track": "Backlog",
+      "order": 44,
+      "title": "BL-044 — How does chaos emerge?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-044 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-044 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-045",
+      "track": "Backlog",
+      "order": 45,
+      "title": "BL-045 — What is a quantum field?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-045 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-045 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-046",
+      "track": "Backlog",
+      "order": 46,
+      "title": "BL-046 — Why does light have a speed limit?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-046 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-046 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-047",
+      "track": "Backlog",
+      "order": 47,
+      "title": "BL-047 — Is information physical?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-047 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-047 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-048",
+      "track": "Backlog",
+      "order": 48,
+      "title": "BL-048 — What is dark matter?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-048 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-048 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-049",
+      "track": "Backlog",
+      "order": 49,
+      "title": "BL-049 — Could there be other universes?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-049 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-049 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-050",
+      "track": "Backlog",
+      "order": 50,
+      "title": "BL-050 — What is consciousness?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-050 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-050 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-051",
+      "track": "Backlog",
+      "order": 51,
+      "title": "BL-051 — Do we have free will?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-051 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-051 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "BL-052",
+      "track": "Backlog",
+      "order": 52,
+      "title": "BL-052 — What are the limits of knowledge?",
+      "labels": [
+        "backlog:future-discovery-journeys",
+        "scope:post-v1",
+        "track:backlog"
+      ],
+      "milestone": null,
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: BL-052 -->\n\n| Field | Value |\n|---|---|\n| Backlog ID | BL-052 |\n| Category | G — Future discovery journeys |\n| Track | Backlog |\n\nOutside version 1.0 scope. Do not implement during 1.0 (`docs/BACKLOG.md`, backlog rule 4).\n\nMigrated from `docs/BACKLOG.md`."
+    },
+    {
+      "id": "W01-T01",
+      "track": "Product",
+      "order": 1,
+      "title": "W01-T01 — Verify development environment",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 01 — Development environment",
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: W01-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W01-T01 |\n| Track | Product |\n| Milestone | Week 01 — Development environment |\n| Roadmap order | 1 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W01-T02",
+      "track": "Product",
+      "order": 2,
+      "title": "W01-T02 — Create Next.js project",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 01 — Development environment",
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: W01-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W01-T02 |\n| Track | Product |\n| Milestone | Week 01 — Development environment |\n| Roadmap order | 2 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W01-T03",
+      "track": "Product",
+      "order": 3,
+      "title": "W01-T03 — Set up private GitHub repository",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 01 — Development environment",
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: W01-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W01-T03 |\n| Track | Product |\n| Milestone | Week 01 — Development environment |\n| Roadmap order | 3 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W01-T04",
+      "track": "Product",
+      "order": 4,
+      "title": "W01-T04 — Create project documentation and backlog",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 01 — Development environment",
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: W01-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W01-T04 |\n| Track | Product |\n| Milestone | Week 01 — Development environment |\n| Roadmap order | 4 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W01-T05",
+      "track": "Product",
+      "order": 5,
+      "title": "W01-T05 — Verify and commit project foundation",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 01 — Development environment",
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: W01-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W01-T05 |\n| Track | Product |\n| Milestone | Week 01 — Development environment |\n| Roadmap order | 5 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W02-T01",
+      "track": "Product",
+      "order": 6,
+      "title": "W02-T01 — Define typography, colors and spacing",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 02 — Website foundation",
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: W02-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W02-T01 |\n| Track | Product |\n| Milestone | Week 02 — Website foundation |\n| Roadmap order | 6 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W02-T02",
+      "track": "Product",
+      "order": 7,
+      "title": "W02-T02 — Create header, navigation and footer",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 02 — Website foundation",
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: W02-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W02-T02 |\n| Track | Product |\n| Milestone | Week 02 — Website foundation |\n| Roadmap order | 7 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W02-T03",
+      "track": "Product",
+      "order": 8,
+      "title": "W02-T03 — Build homepage and five journey cards",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 02 — Website foundation",
+      "state": "closed",
+      "closeComment": "Completed. Closed in the private archive before publication; task ID preserved.",
+      "body": "<!-- re-id: W02-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W02-T03 |\n| Track | Product |\n| Milestone | Week 02 — Website foundation |\n| Roadmap order | 8 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W02-T04",
+      "track": "Product",
+      "order": 9,
+      "title": "W02-T04 — Create Discover, Lab, Atlas and About routes",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 02 — Website foundation",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W02-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W02-T04 |\n| Track | Product |\n| Milestone | Week 02 — Website foundation |\n| Roadmap order | 9 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W02-T05",
+      "track": "Product",
+      "order": 10,
+      "title": "W02-T05 — Test desktop and mobile layouts",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 02 — Website foundation",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W02-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W02-T05 |\n| Track | Product |\n| Milestone | Week 02 — Website foundation |\n| Roadmap order | 10 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nAcceptance criteria (owner-defined; not yet verified):\n- [ ] Desktop, tablet and mobile rendering across all five primary routes.\n- [ ] No horizontal overflow or clipped content.\n- [ ] Keyboard navigation, visible focus and skip-to-content functionality.\n- [ ] WCAG 2.2 AA contrast checks.\n- [ ] Reduced-motion behavior where applicable.\n- [ ] Refine oversized footer headings caused by global heading styles.\n- [ ] Verify navigation and footer links.\n- [ ] Automate browser and accessibility checks where technically feasible and proportionate.\n- [ ] Applicable CI checks pass; remaining manual checks documented."
+    },
+    {
+      "id": "W03-T01",
+      "track": "Product",
+      "order": 11,
+      "title": "W03-T01 — Define TypeScript journey schema",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 03 — Discovery journey framework",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W03-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W03-T01 |\n| Track | Product |\n| Milestone | Week 03 — Discovery journey framework |\n| Roadmap order | 11 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W03-T02",
+      "track": "Product",
+      "order": 12,
+      "title": "W03-T02 — Create dynamic journey route",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 03 — Discovery journey framework",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W03-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W03-T02 |\n| Track | Product |\n| Milestone | Week 03 — Discovery journey framework |\n| Roadmap order | 12 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W03-T03",
+      "track": "Product",
+      "order": 13,
+      "title": "W03-T03 — Build chapter and equation components",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 03 — Discovery journey framework",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W03-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W03-T03 |\n| Track | Product |\n| Milestone | Week 03 — Discovery journey framework |\n| Roadmap order | 13 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W03-T04",
+      "track": "Product",
+      "order": 14,
+      "title": "W03-T04 — Build citation and scientific-status components",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 03 — Discovery journey framework",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W03-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W03-T04 |\n| Track | Product |\n| Milestone | Week 03 — Discovery journey framework |\n| Roadmap order | 14 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W03-T05",
+      "track": "Product",
+      "order": 15,
+      "title": "W03-T05 — Render Journey 01 from JSON",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 03 — Discovery journey framework",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W03-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W03-T05 |\n| Track | Product |\n| Milestone | Week 03 — Discovery journey framework |\n| Roadmap order | 15 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W04-T01",
+      "track": "Product",
+      "order": 16,
+      "title": "W04-T01 — Collect and verify scientific sources",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 04 — Mathematics and reality",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W04-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W04-T01 |\n| Track | Product |\n| Milestone | Week 04 — Mathematics and reality |\n| Roadmap order | 16 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W04-T02",
+      "track": "Product",
+      "order": 17,
+      "title": "W04-T02 — Write the mathematics journey",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 04 — Mathematics and reality",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W04-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W04-T02 |\n| Track | Product |\n| Milestone | Week 04 — Mathematics and reality |\n| Roadmap order | 17 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W04-T03",
+      "track": "Product",
+      "order": 18,
+      "title": "W04-T03 — Implement inverse-square law simulation",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 04 — Mathematics and reality",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W04-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W04-T03 |\n| Track | Product |\n| Milestone | Week 04 — Mathematics and reality |\n| Roadmap order | 18 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W04-T04",
+      "track": "Product",
+      "order": 19,
+      "title": "W04-T04 — Test calculations and edge cases",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 04 — Mathematics and reality",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W04-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W04-T04 |\n| Track | Product |\n| Milestone | Week 04 — Mathematics and reality |\n| Roadmap order | 19 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W04-T05",
+      "track": "Product",
+      "order": 20,
+      "title": "W04-T05 — Review claims and connect concepts",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 04 — Mathematics and reality",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W04-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W04-T05 |\n| Track | Product |\n| Milestone | Week 04 — Mathematics and reality |\n| Roadmap order | 20 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W05-T01",
+      "track": "Product",
+      "order": 21,
+      "title": "W05-T01 — Research special relativity and entropy",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 05 — The nature of time",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W05-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W05-T01 |\n| Track | Product |\n| Milestone | Week 05 — The nature of time |\n| Roadmap order | 21 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W05-T02",
+      "track": "Product",
+      "order": 22,
+      "title": "W05-T02 — Create structured journey content",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 05 — The nature of time",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W05-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W05-T02 |\n| Track | Product |\n| Milestone | Week 05 — The nature of time |\n| Roadmap order | 22 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W05-T03",
+      "track": "Product",
+      "order": 23,
+      "title": "W05-T03 — Implement time-dilation simulator",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 05 — The nature of time",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W05-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W05-T03 |\n| Track | Product |\n| Milestone | Week 05 — The nature of time |\n| Roadmap order | 23 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W05-T04",
+      "track": "Product",
+      "order": 24,
+      "title": "W05-T04 — Test zero and relativistic speeds",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 05 — The nature of time",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W05-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W05-T04 |\n| Track | Product |\n| Milestone | Week 05 — The nature of time |\n| Roadmap order | 24 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W05-T05",
+      "track": "Product",
+      "order": 25,
+      "title": "W05-T05 — Review claims and concept connections",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 05 — The nature of time",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W05-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W05-T05 |\n| Track | Product |\n| Milestone | Week 05 — The nature of time |\n| Roadmap order | 25 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W06-T01",
+      "track": "Product",
+      "order": 26,
+      "title": "W06-T01 — Research observational and theoretical physics",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 06 — Black holes",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W06-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W06-T01 |\n| Track | Product |\n| Milestone | Week 06 — Black holes |\n| Roadmap order | 26 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W06-T02",
+      "track": "Product",
+      "order": 27,
+      "title": "W06-T02 — Write the black hole journey",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 06 — Black holes",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W06-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W06-T02 |\n| Track | Product |\n| Milestone | Week 06 — Black holes |\n| Roadmap order | 27 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W06-T03",
+      "track": "Product",
+      "order": 28,
+      "title": "W06-T03 — Implement Schwarzschild calculator",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 06 — Black holes",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W06-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W06-T03 |\n| Track | Product |\n| Milestone | Week 06 — Black holes |\n| Roadmap order | 28 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W06-T04",
+      "track": "Product",
+      "order": 29,
+      "title": "W06-T04 — Test radius and Hawking temperature",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 06 — Black holes",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W06-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W06-T04 |\n| Track | Product |\n| Milestone | Week 06 — Black holes |\n| Roadmap order | 29 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W06-T05",
+      "track": "Product",
+      "order": 30,
+      "title": "W06-T05 — Distinguish evidence and predictions",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 06 — Black holes",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W06-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W06-T05 |\n| Track | Product |\n| Milestone | Week 06 — Black holes |\n| Roadmap order | 30 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W07-T01",
+      "track": "Product",
+      "order": 31,
+      "title": "W07-T01 — Research mathematical realism and computation",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 07 — The mathematical universe",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W07-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W07-T01 |\n| Track | Product |\n| Milestone | Week 07 — The mathematical universe |\n| Roadmap order | 31 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W07-T02",
+      "track": "Product",
+      "order": 32,
+      "title": "W07-T02 — Create journey content",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 07 — The mathematical universe",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W07-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W07-T02 |\n| Track | Product |\n| Milestone | Week 07 — The mathematical universe |\n| Roadmap order | 32 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W07-T03",
+      "track": "Product",
+      "order": 33,
+      "title": "W07-T03 — Implement elementary cellular automata",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 07 — The mathematical universe",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W07-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W07-T03 |\n| Track | Product |\n| Milestone | Week 07 — The mathematical universe |\n| Roadmap order | 33 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W07-T04",
+      "track": "Product",
+      "order": 34,
+      "title": "W07-T04 — Test Rules 30, 90, 110 and 184",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 07 — The mathematical universe",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W07-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W07-T04 |\n| Track | Product |\n| Milestone | Week 07 — The mathematical universe |\n| Roadmap order | 34 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W07-T05",
+      "track": "Product",
+      "order": 35,
+      "title": "W07-T05 — Distinguish mathematics from physical hypotheses",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 07 — The mathematical universe",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W07-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W07-T05 |\n| Track | Product |\n| Milestone | Week 07 — The mathematical universe |\n| Roadmap order | 35 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W08-T01",
+      "track": "Product",
+      "order": 36,
+      "title": "W08-T01 — Research cosmological and philosophical sources",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 08 — The nature of existence",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W08-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W08-T01 |\n| Track | Product |\n| Milestone | Week 08 — The nature of existence |\n| Roadmap order | 36 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W08-T02",
+      "track": "Product",
+      "order": 37,
+      "title": "W08-T02 — Write the existence journey",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 08 — The nature of existence",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W08-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W08-T02 |\n| Track | Product |\n| Milestone | Week 08 — The nature of existence |\n| Roadmap order | 37 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W08-T03",
+      "track": "Product",
+      "order": 38,
+      "title": "W08-T03 — Implement nothingness thought experiment",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 08 — The nature of existence",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W08-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W08-T03 |\n| Track | Product |\n| Milestone | Week 08 — The nature of existence |\n| Roadmap order | 38 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W08-T04",
+      "track": "Product",
+      "order": 39,
+      "title": "W08-T04 — Present competing perspectives fairly",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 08 — The nature of existence",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W08-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W08-T04 |\n| Track | Product |\n| Milestone | Week 08 — The nature of existence |\n| Roadmap order | 39 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W08-T05",
+      "track": "Product",
+      "order": 40,
+      "title": "W08-T05 — Review and cross-link all five journeys",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 08 — The nature of existence",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W08-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W08-T05 |\n| Track | Product |\n| Milestone | Week 08 — The nature of existence |\n| Roadmap order | 40 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W09-T01",
+      "track": "Product",
+      "order": 41,
+      "title": "W09-T01 — Define concept and relationship schemas",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 09 — Knowledge graph",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W09-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W09-T01 |\n| Track | Product |\n| Milestone | Week 09 — Knowledge graph |\n| Roadmap order | 41 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W09-T02",
+      "track": "Product",
+      "order": 42,
+      "title": "W09-T02 — Create at least 30 concept nodes",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 09 — Knowledge graph",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W09-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W09-T02 |\n| Track | Product |\n| Milestone | Week 09 — Knowledge graph |\n| Roadmap order | 42 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W09-T03",
+      "track": "Product",
+      "order": 43,
+      "title": "W09-T03 — Add source-backed relationships",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 09 — Knowledge graph",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W09-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W09-T03 |\n| Track | Product |\n| Milestone | Week 09 — Knowledge graph |\n| Roadmap order | 43 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W09-T04",
+      "track": "Product",
+      "order": 44,
+      "title": "W09-T04 — Implement Cytoscape graph explorer",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 09 — Knowledge graph",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W09-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W09-T04 |\n| Track | Product |\n| Milestone | Week 09 — Knowledge graph |\n| Roadmap order | 44 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W09-T05",
+      "track": "Product",
+      "order": 45,
+      "title": "W09-T05 — Link concepts to journey chapters",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 09 — Knowledge graph",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W09-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W09-T05 |\n| Track | Product |\n| Milestone | Week 09 — Knowledge graph |\n| Roadmap order | 45 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W10-T01",
+      "track": "Product",
+      "order": 46,
+      "title": "W10-T01 — Create Python virtual environment",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 10 — Research agent",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W10-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W10-T01 |\n| Track | Product |\n| Milestone | Week 10 — Research agent |\n| Roadmap order | 46 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W10-T02",
+      "track": "Product",
+      "order": 47,
+      "title": "W10-T02 — Connect arXiv and OpenAlex",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 10 — Research agent",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W10-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W10-T02 |\n| Track | Product |\n| Milestone | Week 10 — Research agent |\n| Roadmap order | 47 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W10-T03",
+      "track": "Product",
+      "order": 48,
+      "title": "W10-T03 — Implement research relevance ranking",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 10 — Research agent",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W10-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W10-T03 |\n| Track | Product |\n| Milestone | Week 10 — Research agent |\n| Roadmap order | 48 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W10-T04",
+      "track": "Product",
+      "order": 49,
+      "title": "W10-T04 — Generate structured AI research summaries",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 10 — Research agent",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W10-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W10-T04 |\n| Track | Product |\n| Milestone | Week 10 — Research agent |\n| Roadmap order | 49 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W10-T05",
+      "track": "Product",
+      "order": 50,
+      "title": "W10-T05 — Add caching and spending controls",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 10 — Research agent",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W10-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W10-T05 |\n| Track | Product |\n| Milestone | Week 10 — Research agent |\n| Roadmap order | 50 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W11-T01",
+      "track": "Product",
+      "order": 51,
+      "title": "W11-T01 — Define research output schema",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 11 — Verification and orchestration",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W11-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W11-T01 |\n| Track | Product |\n| Milestone | Week 11 — Verification and orchestration |\n| Roadmap order | 51 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W11-T02",
+      "track": "Product",
+      "order": 52,
+      "title": "W11-T02 — Implement claim-to-source verification",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 11 — Verification and orchestration",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W11-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W11-T02 |\n| Track | Product |\n| Milestone | Week 11 — Verification and orchestration |\n| Roadmap order | 52 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W11-T03",
+      "track": "Product",
+      "order": 53,
+      "title": "W11-T03 — Generate proposed graph connections",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 11 — Verification and orchestration",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W11-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W11-T03 |\n| Track | Product |\n| Milestone | Week 11 — Verification and orchestration |\n| Roadmap order | 53 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W11-T04",
+      "track": "Product",
+      "order": 54,
+      "title": "W11-T04 — Implement editorial approval workflow",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 11 — Verification and orchestration",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W11-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W11-T04 |\n| Track | Product |\n| Milestone | Week 11 — Verification and orchestration |\n| Roadmap order | 54 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W11-T05",
+      "track": "Product",
+      "order": 55,
+      "title": "W11-T05 — Test complete research pipeline",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 11 — Verification and orchestration",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W11-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W11-T05 |\n| Track | Product |\n| Milestone | Week 11 — Verification and orchestration |\n| Roadmap order | 55 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W12-T01",
+      "track": "Product",
+      "order": 56,
+      "title": "W12-T01 — Run mathematical and software tests",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 12 — Testing and launch",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W12-T01 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W12-T01 |\n| Track | Product |\n| Milestone | Week 12 — Testing and launch |\n| Roadmap order | 56 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W12-T02",
+      "track": "Product",
+      "order": 57,
+      "title": "W12-T02 — Review scientific content and source links",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 12 — Testing and launch",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W12-T02 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W12-T02 |\n| Track | Product |\n| Milestone | Week 12 — Testing and launch |\n| Roadmap order | 57 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W12-T03",
+      "track": "Product",
+      "order": 58,
+      "title": "W12-T03 — Check accessibility, mobile and performance",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 12 — Testing and launch",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W12-T03 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W12-T03 |\n| Track | Product |\n| Milestone | Week 12 — Testing and launch |\n| Roadmap order | 58 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W12-T04",
+      "track": "Product",
+      "order": 59,
+      "title": "W12-T04 — Deploy website and configure domain",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 12 — Testing and launch",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W12-T04 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W12-T04 |\n| Track | Product |\n| Milestone | Week 12 — Testing and launch |\n| Roadmap order | 59 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    },
+    {
+      "id": "W12-T05",
+      "track": "Product",
+      "order": 60,
+      "title": "W12-T05 — Publish announcement and document release",
+      "labels": [
+        "track:product"
+      ],
+      "milestone": "Week 12 — Testing and launch",
+      "state": "open",
+      "closeComment": null,
+      "body": "<!-- re-id: W12-T05 -->\n\n| Field | Value |\n|---|---|\n| Task ID | W12-T05 |\n| Track | Product |\n| Milestone | Week 12 — Testing and launch |\n| Roadmap order | 60 of 60 |\n\nMigrated from `docs/ROADMAP.md`. The weekly objective and definition of done are recorded on the milestone; they are not task acceptance criteria.\n\nTask-specific acceptance criteria: not yet defined. Add them when the task is planned."
+    }
+  ],
+  "project": {
+    "title": "Reality Explorer",
+    "visibility": "PRIVATE",
+    "fields": [
+      {
+        "name": "Track",
+        "type": "SINGLE_SELECT",
+        "options": [
+          "Product",
+          "Automation",
+          "Backlog"
+        ]
+      },
+      {
+        "name": "Task ID",
+        "type": "TEXT"
+      },
+      {
+        "name": "Order",
+        "type": "NUMBER"
+      }
+    ],
+    "views": [
+      {
+        "name": "Overview"
+      },
+      {
+        "name": "Product board"
+      },
+      {
+        "name": "Product roadmap"
+      },
+      {
+        "name": "Current milestone"
+      },
+      {
+        "name": "Automation"
+      },
+      {
+        "name": "Backlog"
+      }
+    ]
+  }
+}
