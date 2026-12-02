@@ -144,6 +144,41 @@ test("duplicate task IDs fail closed", () => {
   assert.match(r.problems.join(), /duplicate task ID A-1/);
 });
 
+test("taskIdOf accepts bracketed and 'ID — title' formats, incl. fractional automation IDs", () => {
+  assert.equal(taskIdOf("W03-T01 — Define TypeScript journey schema"), "W03-T01");
+  assert.equal(taskIdOf("[W03-T01] Define schema"), "W03-T01");
+  assert.equal(taskIdOf("AUT-09a — Implement review skill"), "AUT-09a");
+  assert.equal(taskIdOf("[AUT-09b] Token-free review"), "AUT-09b");
+  assert.equal(taskIdOf("BL-052 — What are the limits of knowledge?"), "BL-052");
+});
+
+test("taskIdOf rejects malformed titles", () => {
+  for (const t of ["", null, undefined, "W03-T01", "W03-T01 -- x", "W03-T01 - x", "W03-T01 —", "[W03-T01]", "[W03-T01]x", "[W03-T01 x", "w03-t01 — x", "Fix W03-T01 — x", " W03-T01 — x", "W03 — x", "[AUT-09 a] x"]) {
+    assert.equal(taskIdOf(t), null, JSON.stringify(t));
+  }
+});
+
+test("'ID — title' issues are selected and their dependencies resolve", () => {
+  const dash = (number, id, labels, o = {}) => ({ ...iss(number, id, labels, o), title: `${id} — Name` });
+  const done = dash(10, "W02-T04", [], { state: "closed", state_reason: "completed" });
+  const r = sel([dash(1, "W03-T01", ["status:ready"], { body: "Depends on: none" }), dash(2, "W03-T02", ["status:ready"], { body: "Depends on: W03-T01" }), done]);
+  assert.deepEqual(ids(r), ["W03-T01"]); // W03-T02 blocked by open dependency
+  assert.deepEqual(ids(sel([dash(1, "W03-T05", ["status:ready"], { body: "Depends on: W02-T04" }), done])), ["W03-T05"]);
+  assert.deepEqual(ids(sel([dash(1, "AUT-09a", ["status:ready"])])), ["AUT-09a"]);
+});
+
+test("duplicate task IDs fail closed across title formats", () => {
+  const r = sel([iss(1, "A-1"), { ...iss(2, "A-1"), title: "A-1 — Name" }]);
+  assert.deepEqual(ids(r), []);
+  assert.match(r.problems.join(), /duplicate task ID A-1/);
+});
+
+test("ready issue with unrecognised title is reported, not silently dropped", () => {
+  const r = sel([{ ...iss(1, "A-1"), title: "A-1 Name without separator" }, { ...iss(2, "A-2"), title: "Some unrelated ready issue" }, iss(3, "A-3")]);
+  assert.deepEqual(ids(r), ["A-3"]);
+  assert.match(r.skipped.join("\n"), /#1: status:ready but no recognisable task ID[\s\S]*#2: status:ready but no recognisable/);
+});
+
 test("limits: max two per run, five unique outstanding, one active session", () => {
   const ready = [1, 2, 3, 4].map((n) => iss(n, `A-${n}`));
   assert.equal(MAX_PER_RUN, 2);
