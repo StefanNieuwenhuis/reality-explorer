@@ -15,8 +15,9 @@ target `refs/heads/main`). Public repository; rulesets need no paid plan.
 | Bypass | No bypass actors; `current_user_can_bypass: never` |
 | Merge methods | merge, squash and rebase allowed; merge commits preserved |
 
-Autonomous integration and independent agent review stay possible: no
-human reviewer is mandatory, and agents can open PRs and report checks.
+Autonomous integration stays possible: no human reviewer is mandatory, and
+agents can open PRs and report checks. There is no mandatory AI review; native
+`/code-review` and `/security-review` run on demand only.
 
 ## Behavioural controls (not enforced by GitHub)
 
@@ -40,4 +41,4 @@ deletion rejection. They rely on documented GitHub ruleset behaviour.
 ## Platform limitations
 
 - Check names are matched by name and app; a renamed job would block merging until the ruleset is updated.
-- Zero required approvals means the PR rule gates the path, not review quality (AUT-09a covers review).
+- Zero required approvals means the PR rule gates the path, not review quality. Quality rests on deterministic CI and owner acceptance.

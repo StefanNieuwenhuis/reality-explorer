@@ -16,7 +16,7 @@ Implement exactly one issue. `CLAUDE.md` governance always applies; this skill a
 5. **Verify.** Follow [qa.md](qa.md).
 6. **Report.** Deliver the completion report from [report.md](report.md). Stop at *Ready for acceptance*.
 7. **Commit / push / PR.** Approval per `CLAUDE.md` section 5 (per action or bounded task-level). Commit message: Conventional Commits, `Refs: <task ID>` footer. PR body from `.github/pull_request_template.md`, including `Closes #N` from creation (merge, which needs acceptance, is what closes the issue). After an approved push, follow the CI procedure in [qa.md](qa.md).
-8. **Review.** When all applicable checks except `Review` pass on the PR's final HEAD (`gh pr checks`, excluding `Review`), run `/review-task <PR>` (independent, read-only; verdict bound to that SHA). Fix findings within scope (max two correction and re-review cycles, then escalate); each push needs approval and stales the verdict. Acceptance should not be requested while a critical, high or material medium finding is open. Details: `.claude/skills/review-task/SKILL.md`.
+8. **Review (on demand).** No mandatory AI review. Deterministic CI is the gate. Native `/code-review` and `/security-review` may be run when the owner asks. Sensitive changes (`.github/**`, `scripts/**`, `.claude/**`, dependencies, rulesets, secrets, permissions) need explicit owner authorization per `CLAUDE.md` section 5 and the checklist in [qa.md](qa.md).
 
 Handing off: after "TASK-ID accepted" (or equivalent), tell the owner to run `/close-task`.
 

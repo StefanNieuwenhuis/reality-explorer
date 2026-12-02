@@ -58,20 +58,6 @@ jobs:
           done < <(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA")
           exit $status
 
-  review-gate-tests:
-    name: Review gate tests
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          persist-credentials: false
-      - name: Verdict logic tests (jq, no network)
-        run: bash .claude/skills/review-task/verdict.test.sh
-
   quality:
     name: Quality
     runs-on: ubuntu-latest
