@@ -96,7 +96,7 @@ export function render(a, { nextOnly, track }) {
 // label not applied by the maintainer) excludes the task or all selection.
 export const MAX_PER_RUN = 2;
 export const MAX_OUTSTANDING = 5;
-export const LABELS = { ready: "status:ready", blocked: "status:blocked", claimed: "agent:claimed" };
+const LABELS = { ready: "status:ready", blocked: "status:blocked", claimed: "agent:claimed" };
 const REPO = `repos/${OWNER}/reality-explorer`;
 
 export const taskIdOf = (title) => /^\[([A-Z0-9]+-[A-Za-z0-9]+)\]/.exec(title ?? "")?.[1] ?? null;
@@ -125,9 +125,8 @@ export function latestLabelActor(events, label) {
   return actor;
 }
 
-export function selectEligible({ issues, branches, pulls, readyBy = {}, maintainer = OWNER }) {
+function indexTasks(issues) {
   const problems = [];
-  const tasks = [];
   const byId = new Map();
   const byNum = new Map();
   for (const i of issues.filter((x) => !x.pull_request)) {
@@ -137,11 +136,13 @@ export function selectEligible({ issues, branches, pulls, readyBy = {}, maintain
     if (byId.has(id)) problems.push(`duplicate task ID ${id}`);
     byId.set(id, t);
     byNum.set(t.number, t);
-    tasks.push(t);
   }
-  const open = tasks.filter((t) => t.open);
-  const names = new Set(branches.map((b) => b.name));
-  // Resolve each open PR to a task: "Closes #N" first, else branch name token.
+  return { byId, byNum, problems, open: [...byNum.values()].filter((t) => t.open) };
+}
+
+// Claims, open PRs and limits. One unique task counts once however many of
+// {label, claim branch, PR} it has; claude/ PRs that map to no task count each.
+function claimState({ open, byNum }, names, pulls) {
   const prTask = (pr) => {
     const c = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)/i.exec(pr.body ?? "");
     if (c && byNum.has(+c[1])) return byNum.get(+c[1]);
@@ -149,38 +150,54 @@ export function selectEligible({ issues, branches, pulls, readyBy = {}, maintain
   };
   const withPr = new Map();
   for (const pr of pulls) { const t = prTask(pr); if (t) withPr.set(t.number, pr.number); }
-  const exactClaims = open.filter((t) => names.has(claimBranch(t.id)));
-  const claimed = open.filter((t) => t.labels.has(LABELS.claimed));
-  const outstanding = new Set([...claimed, ...exactClaims].map((t) => t.number));
+  const claims = new Set(open.filter((t) => t.labels.has(LABELS.claimed) || names.has(claimBranch(t.id))).map((t) => t.number));
+  const outstanding = new Set(claims);
   for (const pr of pulls.filter((p) => p.head.ref.startsWith("claude/"))) outstanding.add(prTask(pr)?.number ?? `pr:${pr.number}`);
-  const active = [...new Set([...claimed, ...exactClaims].map((t) => t.number))].filter((n) => !withPr.has(n));
-  let slots = Math.max(0, Math.min(MAX_PER_RUN, MAX_OUTSTANDING - outstanding.size));
-  if (active.length) slots = 0;
-
-  const skipped = [];
-  const cands = [];
-  for (const t of open.filter((x) => x.labels.has(LABELS.ready)).sort((a, b) => a.number - b.number)) {
-    const no = (why) => skipped.push(`${t.id} (#${t.number}): ${why}`);
-    const hit = [...names].find((n) => branchHasId(n, t.id));
-    const deps = parseDependencies(t.body);
-    if (t.labels.has("track:backlog") || t.labels.has("scope:post-v1")) no("backlog / post-v1");
-    else if (t.labels.has(LABELS.blocked)) no("status:blocked");
-    else if (t.labels.has(LABELS.claimed)) no("agent:claimed");
-    else if (readyBy[t.number] !== maintainer) no("status:ready not applied by maintainer");
-    else if (hit) no(`branch exists: ${hit}`);
-    else if (withPr.has(t.number)) no(`open PR #${withPr.get(t.number)}`);
-    else if (deps === null) no("no explicit 'Depends on:' declaration");
-    else {
-      const bad = deps.filter((d) => { const x = byId.get(d); return !x || x.open || x.reason === "not_planned"; });
-      if (bad.length) no(`unsatisfied dependencies: ${bad.join(", ")}`);
-      else cands.push(t);
-    }
-  }
-  const eligible = problems.length ? [] : cands.slice(0, slots).map((t) => ({ id: t.id, number: t.number, branch: claimBranch(t.id) }));
-  return { eligible, skipped, slots, outstanding: outstanding.size, active, problems };
+  const active = [...claims].filter((n) => !withPr.has(n)); // claimed, no PR yet: possibly interrupted, never taken over
+  const slots = active.length ? 0 : Math.max(0, Math.min(MAX_PER_RUN, MAX_OUTSTANDING - outstanding.size));
+  return { withPr, outstanding, active, slots };
 }
 
-export function renderEligible(r) {
+function unsatisfied(deps, byId) {
+  return deps.filter((d) => { const x = byId.get(d); return !x || x.open || x.reason === "not_planned"; });
+}
+
+// First reason a ready task is not eligible, or null.
+function rejection(t, ctx) {
+  const { names, readyBy, maintainer, withPr, byId } = ctx;
+  const hit = [...names].find((n) => branchHasId(n, t.id));
+  const deps = parseDependencies(t.body);
+  const bad = deps ? unsatisfied(deps, byId) : [];
+  const checks = [
+    [t.labels.has("track:backlog") || t.labels.has("scope:post-v1"), "backlog / post-v1"],
+    [t.labels.has(LABELS.blocked), "status:blocked"],
+    [t.labels.has(LABELS.claimed), "agent:claimed"],
+    [readyBy[t.number] !== maintainer, "status:ready not applied by maintainer"],
+    [hit, `branch exists: ${hit}`],
+    [withPr.has(t.number), `open PR #${withPr.get(t.number)}`],
+    [deps === null, "no explicit 'Depends on:' declaration"],
+    [bad.length, `unsatisfied dependencies: ${bad.join(", ")}`],
+  ];
+  return checks.find(([failed]) => failed)?.[1] ?? null;
+}
+
+export function selectEligible({ issues, branches, pulls, readyBy = {}, maintainer = OWNER }) {
+  const idx = indexTasks(issues);
+  const names = new Set(branches.map((b) => b.name));
+  const cs = claimState(idx, names, pulls);
+  const ctx = { names, readyBy, maintainer, withPr: cs.withPr, byId: idx.byId };
+  const skipped = [];
+  const cands = [];
+  for (const t of idx.open.filter((x) => x.labels.has(LABELS.ready)).sort((a, b) => a.number - b.number)) {
+    const why = rejection(t, ctx);
+    if (why) skipped.push(`${t.id} (#${t.number}): ${why}`);
+    else cands.push(t);
+  }
+  const eligible = idx.problems.length ? [] : cands.slice(0, cs.slots).map((t) => ({ id: t.id, number: t.number, branch: claimBranch(t.id) }));
+  return { eligible, skipped, slots: cs.slots, outstanding: cs.outstanding.size, active: cs.active, problems: idx.problems };
+}
+
+function renderEligible(r) {
   const lines = [`slots: ${r.slots} (outstanding ${r.outstanding}/${MAX_OUTSTANDING}, max ${MAX_PER_RUN} per run, active unfinished claims ${r.active.length})`];
   lines.push(`eligible: ${r.eligible.length ? r.eligible.map((e) => `${e.id} (#${e.number}) -> ${e.branch}`).join("; ") : "none"}`);
   for (const s of r.skipped) lines.push(`skipped: ${s}`);
