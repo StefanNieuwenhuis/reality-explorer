@@ -87,6 +87,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
       - name: Install dependencies
+        id: install
         run: npm ci
       # The ESLint suppression baseline may only shrink: per file and rule, no
       # higher count than on the base branch. Creating it or growing it needs
@@ -119,7 +120,10 @@ jobs:
           fi
       - name: Lint
         run: npm run lint
+      # Runs even when lint fails, so a lint failure cannot hide a broken rule;
+      # the job still fails if either step fails.
       - name: Lint rule fixtures
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: bash scripts/lint/rules.test.sh
       - name: Task status unit tests
         run: node --test scripts/task/status.test.mjs
