@@ -1,0 +1,47 @@
+name: Runtime check (temporary)
+on:
+  push:
+    branches: [chore/aut-11-runtime-check]
+permissions:
+  contents: read
+jobs:
+  runtime:
+    name: Runtime
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Start and verify
+        run: |
+          npm start -- -p 3100 > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null localhost:3100/ && break; sleep 1; done
+          fail=0
+          titles=""
+          for r in discover lab atlas about; do
+            code=$(curl -s -o p.html -w '%{http_code}' localhost:3100/$r)
+            t=$(grep -o '<title>[^<]*</title>' p.html | head -1)
+            h1=$(grep -o '<h1[ >]' p.html | wc -l)
+            main=$(grep -o '<main[ >]' p.html | wc -l)
+            nav=$(grep -o '<nav[ >]' p.html | wc -l)
+            hdr=$(grep -o '<header[ >]' p.html | wc -l)
+            ftr=$(grep -o '<footer[ >]' p.html | wc -l)
+            cur=$(grep -o '<a [^>]*aria-current="page"[^>]*>' p.html | grep -c "href=\"/$r\"")
+            curn=$(grep -o 'aria-current="page"' p.html | wc -l)
+            soon=$(grep -c 'Coming soon' p.html || true)
+            echo "/$r http=$code $t h1=$h1 main=$main nav=$nav header=$hdr footer=$ftr aria-current-on-route=$cur aria-current-total=$curn"
+            for l in discover lab atlas about; do grep -q "href=\"/$l\"" p.html || { echo "  missing link /$l"; fail=1; }; done
+            titles="$titles$t\n"
+            [ "$code" = 200 ] && [ "$h1" = 1 ] && [ "$main" = 1 ] && [ "$cur" = 1 ] && [ "$curn" = 1 ] || fail=1
+          done
+          dup=$(printf "$titles" | sort | uniq -d | wc -l)
+          echo "duplicate titles: $dup"
+          [ "$dup" = 0 ] || fail=1
+          exit $fail
